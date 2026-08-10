@@ -1,7 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <project xmlns="http://www.plcopen.org/xml/tc6_0200">
-  <fileHeader companyName="" productName="CODESYS" productVersion="CODESYS V3.5 SP19 Patch 7" creationDateTime="2026-08-11T02:29:00.9341305" />
-  <contentHeader name="Untitled1.project" modificationDateTime="2026-08-11T02:28:38.2968895">
+  <fileHeader companyName="" productName="CODESYS" productVersion="CODESYS V3.5 SP19 Patch 7" creationDateTime="2026-08-11T02:56:15.6745952" />
+  <contentHeader name="Untitled1.project" modificationDateTime="2026-08-11T02:55:13.7960521">
     <coordinateInfo>
       <fbd>
         <scaling x="1" y="1" />
@@ -752,6 +752,11 @@
                 <BOOL />
               </type>
             </variable>
+            <variable name="gxAutoOOR">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
             <variable name="gAlarms">
               <type>
                 <array>
@@ -1452,6 +1457,11 @@
                         <BOOL />
                       </type>
                     </variable>
+                    <variable name="gxAutoOOR">
+                      <type>
+                        <BOOL />
+                      </type>
+                    </variable>
                   </globalVars>
                   <globalVars name="GVL_IO" retain="true" persistent="true">
                     <variable name="gAlarms">
@@ -1874,7 +1884,7 @@
                         </data>
                       </addData>
                     </vendorElement>
-                    <block localId="9" typeName="PRG_S3_LCP">
+                    <block localId="9" typeName="PRG_S7_Interface">
                       <position x="0" y="0" />
                       <inputVariables />
                       <inOutVariables />
@@ -1906,7 +1916,7 @@
                         </data>
                       </addData>
                     </vendorElement>
-                    <block localId="12" typeName="PRG_S4_LCS">
+                    <block localId="12" typeName="PRG_S3_LCP">
                       <position x="0" y="0" />
                       <inputVariables />
                       <inOutVariables />
@@ -1938,7 +1948,7 @@
                         </data>
                       </addData>
                     </vendorElement>
-                    <block localId="15" typeName="PRG_S6_LatchLevelPressure">
+                    <block localId="15" typeName="PRG_S4_LCS">
                       <position x="0" y="0" />
                       <inputVariables />
                       <inOutVariables />
@@ -1970,7 +1980,39 @@
                         </data>
                       </addData>
                     </vendorElement>
-                    <contact localId="19" negated="false" storage="none" edge="none">
+                    <block localId="18" typeName="PRG_S6_LatchLevelPressure">
+                      <position x="0" y="0" />
+                      <inputVariables />
+                      <inOutVariables />
+                      <outputVariables>
+                        <variable formalParameter="Out1">
+                          <connectionPointOut />
+                        </variable>
+                      </outputVariables>
+                      <addData>
+                        <data name="http://www.3s-software.com/plcopenxml/fbdcalltype" handleUnknown="implementation">
+                          <CallType xmlns="">program</CallType>
+                        </data>
+                      </addData>
+                    </block>
+                    <comment localId="19" height="0" width="0">
+                      <position x="0" y="0" />
+                      <content>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml" />
+                      </content>
+                    </comment>
+                    <vendorElement localId="20">
+                      <position x="0" y="0" />
+                      <alternativeText>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml" />
+                      </alternativeText>
+                      <addData>
+                        <data name="http://www.3s-software.com/plcopenxml/fbdelementtype" handleUnknown="implementation">
+                          <ElementType xmlns="">networktitle</ElementType>
+                        </data>
+                      </addData>
+                    </vendorElement>
+                    <contact localId="22" negated="false" storage="none" edge="none">
                       <position x="0" y="0" />
                       <connectionPointIn>
                         <connection refLocalId="0" />
@@ -1978,22 +2020,22 @@
                       <connectionPointOut />
                       <variable>GVL_IO.xGlobalReset</variable>
                     </contact>
-                    <inVariable localId="20">
+                    <inVariable localId="23">
                       <position x="0" y="0" />
                       <connectionPointOut />
                       <expression>GVL_IO.gAlarms</expression>
                     </inVariable>
-                    <block localId="18" typeName="FB_AlarmManager" instanceName="fbAlarmMgr">
+                    <block localId="21" typeName="FB_AlarmManager" instanceName="fbAlarmMgr">
                       <position x="0" y="0" />
                       <inputVariables>
                         <variable formalParameter="Reset">
                           <connectionPointIn>
-                            <connection refLocalId="19" />
+                            <connection refLocalId="22" />
                           </connectionPointIn>
                         </variable>
                         <variable formalParameter="gAlarms">
                           <connectionPointIn>
-                            <connection refLocalId="20" />
+                            <connection refLocalId="23" />
                           </connectionPointIn>
                         </variable>
                       </inputVariables>
@@ -2011,38 +2053,6 @@
                       <addData>
                         <data name="http://www.3s-software.com/plcopenxml/fbdcalltype" handleUnknown="implementation">
                           <CallType xmlns="">functionblock</CallType>
-                        </data>
-                      </addData>
-                    </block>
-                    <comment localId="21" height="0" width="0">
-                      <position x="0" y="0" />
-                      <content>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml" />
-                      </content>
-                    </comment>
-                    <vendorElement localId="22">
-                      <position x="0" y="0" />
-                      <alternativeText>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml" />
-                      </alternativeText>
-                      <addData>
-                        <data name="http://www.3s-software.com/plcopenxml/fbdelementtype" handleUnknown="implementation">
-                          <ElementType xmlns="">networktitle</ElementType>
-                        </data>
-                      </addData>
-                    </vendorElement>
-                    <block localId="23" typeName="PRG_S7_Interface">
-                      <position x="0" y="0" />
-                      <inputVariables />
-                      <inOutVariables />
-                      <outputVariables>
-                        <variable formalParameter="Out1">
-                          <connectionPointOut />
-                        </variable>
-                      </outputVariables>
-                      <addData>
-                        <data name="http://www.3s-software.com/plcopenxml/fbdcalltype" handleUnknown="implementation">
-                          <CallType xmlns="">program</CallType>
                         </data>
                       </addData>
                     </block>
@@ -7815,47 +7825,6 @@
                       </connectionPointIn>
                       <connectionPointOut />
                       <variable>gxEcsActive</variable>
-                    </coil>
-                    <comment localId="21" height="0" width="0">
-                      <position x="0" y="0" />
-                      <content>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml" />
-                      </content>
-                    </comment>
-                    <vendorElement localId="22">
-                      <position x="0" y="0" />
-                      <alternativeText>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml" />
-                      </alternativeText>
-                      <addData>
-                        <data name="http://www.3s-software.com/plcopenxml/fbdelementtype" handleUnknown="implementation">
-                          <ElementType xmlns="">networktitle</ElementType>
-                        </data>
-                      </addData>
-                    </vendorElement>
-                    <contact localId="23" negated="true" storage="none" edge="none">
-                      <position x="0" y="0" />
-                      <connectionPointIn>
-                        <connection refLocalId="0" />
-                      </connectionPointIn>
-                      <connectionPointOut />
-                      <variable>GVL_IO.I_AUTOMATIC_MODE</variable>
-                    </contact>
-                    <contact localId="24" negated="false" storage="none" edge="none">
-                      <position x="0" y="0" />
-                      <connectionPointIn>
-                        <connection refLocalId="23" />
-                      </connectionPointIn>
-                      <connectionPointOut />
-                      <variable>fbMode.qAutoActive</variable>
-                    </contact>
-                    <coil localId="25" negated="false" storage="none">
-                      <position x="0" y="0" />
-                      <connectionPointIn>
-                        <connection refLocalId="24" />
-                      </connectionPointIn>
-                      <connectionPointOut />
-                      <variable>GVL_IO.gAlarms[E_Alarm.E12_OUT_OF_RANGE].xIn</variable>
                     </coil>
                     <rightPowerRail localId="2147483646">
                       <position x="0" y="0" />
