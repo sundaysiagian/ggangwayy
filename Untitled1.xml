@@ -1,7 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <project xmlns="http://www.plcopen.org/xml/tc6_0200">
-  <fileHeader companyName="" productName="CODESYS" productVersion="CODESYS V3.5 SP19 Patch 7" creationDateTime="2026-08-10T19:20:33.1627383" />
-  <contentHeader name="Untitled1.project" modificationDateTime="2026-08-10T16:24:58.9156798">
+  <fileHeader companyName="" productName="CODESYS" productVersion="CODESYS V3.5 SP19 Patch 7" creationDateTime="2026-08-11T01:25:25.638682" />
+  <contentHeader name="Untitled1.project" modificationDateTime="2026-08-11T01:19:30.8158561">
     <coordinateInfo>
       <fbd>
         <scaling x="1" y="1" />
@@ -73,6 +73,14 @@
               <type>
                 <BOOL />
               </type>
+            </variable>
+            <variable name="I_RESET_ALARM" address="%IX18.11">
+              <type>
+                <BOOL />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> pake dari spare</xhtml>
+              </documentation>
             </variable>
             <variable name="I_MCB0001_ES" address="%IX16.1">
               <type>
@@ -299,13 +307,10 @@
                 <INT />
               </type>
             </variable>
-            <variable name="AI_POSITION_TELESCOPING" address="%IW10">
+            <variable name="AI_POSITION_TELESCOPING" address="%IW14">
               <type>
                 <INT />
               </type>
-              <documentation>
-                <xhtml xmlns="http://www.w3.org/1999/xhtml"> clash</xhtml>
-              </documentation>
             </variable>
             <variable name="AI_LUFFING_LEVER" address="%IW6">
               <type>
@@ -482,7 +487,15 @@
                 <INT />
               </type>
             </variable>
-            <variable name="AUTOM_PRESSURE" address="%IW11">
+            <variable name="AO_GW_SLEWING" address="%QW6">
+              <type>
+                <INT />
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> tdk ada di diagram</xhtml>
+              </documentation>
+            </variable>
+            <variable name="AUTOM_PRESSURE" address="%IW15">
               <type>
                 <INT />
               </type>
@@ -546,18 +559,6 @@
               </initialValue>
             </variable>
             <variable name="I_SPARE_17_15" address="%IX17.15">
-              <type>
-                <BOOL />
-              </type>
-              <addData>
-                <data name="http://www.3s-software.com/plcopenxml/attributes" handleUnknown="implementation">
-                  <Attributes>
-                    <Attribute Name="hide" />
-                  </Attributes>
-                </data>
-              </addData>
-            </variable>
-            <variable name="I_SPARE_18_11" address="%IX18.11">
               <type>
                 <BOOL />
               </type>
@@ -674,6 +675,14 @@
                       <type>
                         <BOOL />
                       </type>
+                    </variable>
+                    <variable name="I_RESET_ALARM" address="%IX18.11">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> pake dari spare</xhtml>
+                      </documentation>
                     </variable>
                     <variable name="I_MCB0001_ES" address="%IX16.1">
                       <type>
@@ -900,13 +909,10 @@
                         <INT />
                       </type>
                     </variable>
-                    <variable name="AI_POSITION_TELESCOPING" address="%IW10">
+                    <variable name="AI_POSITION_TELESCOPING" address="%IW14">
                       <type>
                         <INT />
                       </type>
-                      <documentation>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> clash</xhtml>
-                      </documentation>
                     </variable>
                     <variable name="AI_LUFFING_LEVER" address="%IW6">
                       <type>
@@ -1083,7 +1089,15 @@
                         <INT />
                       </type>
                     </variable>
-                    <variable name="AUTOM_PRESSURE" address="%IW11">
+                    <variable name="AO_GW_SLEWING" address="%QW6">
+                      <type>
+                        <INT />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> tdk ada di diagram</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="AUTOM_PRESSURE" address="%IW15">
                       <type>
                         <INT />
                       </type>
@@ -1147,18 +1161,6 @@
                       </initialValue>
                     </variable>
                     <variable name="I_SPARE_17_15" address="%IX17.15">
-                      <type>
-                        <BOOL />
-                      </type>
-                      <addData>
-                        <data name="http://www.3s-software.com/plcopenxml/attributes" handleUnknown="implementation">
-                          <Attributes>
-                            <Attribute Name="hide" />
-                          </Attributes>
-                        </data>
-                      </addData>
-                    </variable>
-                    <variable name="I_SPARE_18_11" address="%IX18.11">
                       <type>
                         <BOOL />
                       </type>
@@ -5375,7 +5377,7 @@
                         <connection refLocalId="0" />
                       </connectionPointIn>
                       <connectionPointOut />
-                      <variable>GVL_IO.I_MCB0001_ES</variable>
+                      <variable>GVL_IO.xChainOk</variable>
                     </contact>
                     <contact localId="10" negated="false" storage="none" edge="none">
                       <position x="0" y="0" />
@@ -5442,7 +5444,15 @@
                       <connectionPointOut />
                       <variable>GVL_IO.I_LCP01_START</variable>
                     </contact>
-                    <contact localId="19" negated="true" storage="none" edge="none">
+                    <contact localId="19" negated="false" storage="none" edge="none">
+                      <position x="0" y="0" />
+                      <connectionPointIn>
+                        <connection refLocalId="0" />
+                      </connectionPointIn>
+                      <connectionPointOut />
+                      <variable>GVL_IO.I_PUMP_MANUAL</variable>
+                    </contact>
+                    <contact localId="20" negated="true" storage="none" edge="none">
                       <position x="0" y="0" />
                       <connectionPointIn>
                         <connection refLocalId="0" />
@@ -5450,7 +5460,7 @@
                       <connectionPointOut />
                       <variable>GVL_IO.I_LCP01_STOP</variable>
                     </contact>
-                    <contact localId="20" negated="false" storage="none" edge="none">
+                    <contact localId="21" negated="false" storage="none" edge="none">
                       <position x="0" y="0" />
                       <connectionPointIn>
                         <connection refLocalId="0" />
@@ -5458,7 +5468,7 @@
                       <connectionPointOut />
                       <variable>GVL_IO.I_PUMP_FB</variable>
                     </contact>
-                    <contact localId="21" negated="false" storage="none" edge="none">
+                    <contact localId="22" negated="false" storage="none" edge="none">
                       <position x="0" y="0" />
                       <connectionPointIn>
                         <connection refLocalId="0" />
@@ -5466,7 +5476,7 @@
                       <connectionPointOut />
                       <variable>xPumpPermissive</variable>
                     </contact>
-                    <inVariable localId="22">
+                    <inVariable localId="23">
                       <position x="0" y="0" />
                       <connectionPointOut />
                       <expression>T#3S</expression>
@@ -5477,26 +5487,27 @@
                         <variable formalParameter="Start">
                           <connectionPointIn>
                             <connection refLocalId="18" />
+                            <connection refLocalId="19" />
                           </connectionPointIn>
                         </variable>
                         <variable formalParameter="Stop">
                           <connectionPointIn>
-                            <connection refLocalId="19" />
+                            <connection refLocalId="20" />
                           </connectionPointIn>
                         </variable>
                         <variable formalParameter="Feedback">
                           <connectionPointIn>
-                            <connection refLocalId="20" />
+                            <connection refLocalId="21" />
                           </connectionPointIn>
                         </variable>
                         <variable formalParameter="Permissive">
                           <connectionPointIn>
-                            <connection refLocalId="21" />
+                            <connection refLocalId="22" />
                           </connectionPointIn>
                         </variable>
                         <variable formalParameter="tFbDelay">
                           <connectionPointIn>
-                            <connection refLocalId="22" />
+                            <connection refLocalId="23" />
                           </connectionPointIn>
                         </variable>
                       </inputVariables>
@@ -5512,7 +5523,7 @@
                         </data>
                       </addData>
                     </block>
-                    <coil localId="23" negated="false" storage="none">
+                    <coil localId="24" negated="false" storage="none">
                       <position x="0" y="0" />
                       <connectionPointIn>
                         <connection refLocalId="17" formalParameter="qRun" />
@@ -5520,13 +5531,13 @@
                       <connectionPointOut />
                       <variable>GVL_IO.O_PUMP_ON</variable>
                     </coil>
-                    <comment localId="24" height="0" width="0">
+                    <comment localId="25" height="0" width="0">
                       <position x="0" y="0" />
                       <content>
                         <xhtml xmlns="http://www.w3.org/1999/xhtml" />
                       </content>
                     </comment>
-                    <vendorElement localId="25">
+                    <vendorElement localId="26">
                       <position x="0" y="0" />
                       <alternativeText>
                         <xhtml xmlns="http://www.w3.org/1999/xhtml" />
@@ -5537,7 +5548,7 @@
                         </data>
                       </addData>
                     </vendorElement>
-                    <contact localId="26" negated="false" storage="none" edge="none">
+                    <contact localId="27" negated="false" storage="none" edge="none">
                       <position x="0" y="0" />
                       <connectionPointIn>
                         <connection refLocalId="0" />
@@ -5545,37 +5556,37 @@
                       <connectionPointOut />
                       <variable>fbHPU.qHealthy</variable>
                     </contact>
-                    <contact localId="27" negated="true" storage="none" edge="none">
-                      <position x="0" y="0" />
-                      <connectionPointIn>
-                        <connection refLocalId="26" />
-                      </connectionPointIn>
-                      <connectionPointOut />
-                      <variable>GVL_IO.fbAlarmMgr.xAnyAlarm</variable>
-                    </contact>
-                    <contact localId="28" negated="false" storage="none" edge="none">
+                    <contact localId="28" negated="true" storage="none" edge="none">
                       <position x="0" y="0" />
                       <connectionPointIn>
                         <connection refLocalId="27" />
                       </connectionPointIn>
                       <connectionPointOut />
-                      <variable>GVL_IO.I_EMERGENCYSTOP_OK</variable>
+                      <variable>GVL_IO.fbAlarmMgr.xAnyAlarm</variable>
                     </contact>
-                    <coil localId="29" negated="false" storage="none">
+                    <contact localId="29" negated="false" storage="none" edge="none">
                       <position x="0" y="0" />
                       <connectionPointIn>
                         <connection refLocalId="28" />
                       </connectionPointIn>
                       <connectionPointOut />
+                      <variable>GVL_IO.I_EMERGENCYSTOP_OK</variable>
+                    </contact>
+                    <coil localId="30" negated="false" storage="none">
+                      <position x="0" y="0" />
+                      <connectionPointIn>
+                        <connection refLocalId="29" />
+                      </connectionPointIn>
+                      <connectionPointOut />
                       <variable>GVL_IO.O_SYSTEM_OK</variable>
                     </coil>
-                    <comment localId="30" height="0" width="0">
+                    <comment localId="31" height="0" width="0">
                       <position x="0" y="0" />
                       <content>
                         <xhtml xmlns="http://www.w3.org/1999/xhtml" />
                       </content>
                     </comment>
-                    <vendorElement localId="31">
+                    <vendorElement localId="32">
                       <position x="0" y="0" />
                       <alternativeText>
                         <xhtml xmlns="http://www.w3.org/1999/xhtml" />
@@ -5586,7 +5597,7 @@
                         </data>
                       </addData>
                     </vendorElement>
-                    <contact localId="32" negated="true" storage="none" edge="none">
+                    <contact localId="33" negated="true" storage="none" edge="none">
                       <position x="0" y="0" />
                       <connectionPointIn>
                         <connection refLocalId="0" />
@@ -5594,21 +5605,21 @@
                       <connectionPointOut />
                       <variable>GVL_IO.I_OIL_LEVEL</variable>
                     </contact>
-                    <coil localId="33" negated="false" storage="none">
+                    <coil localId="34" negated="false" storage="none">
                       <position x="0" y="0" />
                       <connectionPointIn>
-                        <connection refLocalId="32" />
+                        <connection refLocalId="33" />
                       </connectionPointIn>
                       <connectionPointOut />
                       <variable>GVL_IO.gAlarms[E_Alarm.E14_OIL_LEVEL_LOW].xIn</variable>
                     </coil>
-                    <comment localId="34" height="0" width="0">
+                    <comment localId="35" height="0" width="0">
                       <position x="0" y="0" />
                       <content>
                         <xhtml xmlns="http://www.w3.org/1999/xhtml" />
                       </content>
                     </comment>
-                    <vendorElement localId="35">
+                    <vendorElement localId="36">
                       <position x="0" y="0" />
                       <alternativeText>
                         <xhtml xmlns="http://www.w3.org/1999/xhtml" />
@@ -5619,7 +5630,7 @@
                         </data>
                       </addData>
                     </vendorElement>
-                    <contact localId="36" negated="false" storage="none" edge="none">
+                    <contact localId="37" negated="false" storage="none" edge="none">
                       <position x="0" y="0" />
                       <connectionPointIn>
                         <connection refLocalId="0" />
@@ -5627,21 +5638,21 @@
                       <connectionPointOut />
                       <variable>stOilTempSignal.xHi</variable>
                     </contact>
-                    <coil localId="37" negated="false" storage="none">
+                    <coil localId="38" negated="false" storage="none">
                       <position x="0" y="0" />
                       <connectionPointIn>
-                        <connection refLocalId="36" />
+                        <connection refLocalId="37" />
                       </connectionPointIn>
                       <connectionPointOut />
                       <variable>GVL_IO.gAlarms[E_Alarm.E15_OIL_TEMP_HIGH].xIn</variable>
                     </coil>
-                    <comment localId="38" height="0" width="0">
+                    <comment localId="39" height="0" width="0">
                       <position x="0" y="0" />
                       <content>
                         <xhtml xmlns="http://www.w3.org/1999/xhtml" />
                       </content>
                     </comment>
-                    <vendorElement localId="39">
+                    <vendorElement localId="40">
                       <position x="0" y="0" />
                       <alternativeText>
                         <xhtml xmlns="http://www.w3.org/1999/xhtml" />
@@ -5652,7 +5663,7 @@
                         </data>
                       </addData>
                     </vendorElement>
-                    <contact localId="40" negated="true" storage="none" edge="none">
+                    <contact localId="41" negated="true" storage="none" edge="none">
                       <position x="0" y="0" />
                       <connectionPointIn>
                         <connection refLocalId="0" />
@@ -5660,21 +5671,21 @@
                       <connectionPointOut />
                       <variable>GVL_IO.I_TH_ALARM</variable>
                     </contact>
-                    <coil localId="41" negated="false" storage="none">
+                    <coil localId="42" negated="false" storage="none">
                       <position x="0" y="0" />
                       <connectionPointIn>
-                        <connection refLocalId="40" />
+                        <connection refLocalId="41" />
                       </connectionPointIn>
                       <connectionPointOut />
                       <variable>GVL_IO.gAlarms[E_Alarm.E4_OVERCURRENT_PUMP].xIn</variable>
                     </coil>
-                    <comment localId="42" height="0" width="0">
+                    <comment localId="43" height="0" width="0">
                       <position x="0" y="0" />
                       <content>
                         <xhtml xmlns="http://www.w3.org/1999/xhtml" />
                       </content>
                     </comment>
-                    <vendorElement localId="43">
+                    <vendorElement localId="44">
                       <position x="0" y="0" />
                       <alternativeText>
                         <xhtml xmlns="http://www.w3.org/1999/xhtml" />
@@ -5685,7 +5696,7 @@
                         </data>
                       </addData>
                     </vendorElement>
-                    <contact localId="44" negated="true" storage="none" edge="none">
+                    <contact localId="45" negated="true" storage="none" edge="none">
                       <position x="0" y="0" />
                       <connectionPointIn>
                         <connection refLocalId="0" />
@@ -5693,21 +5704,21 @@
                       <connectionPointOut />
                       <variable>GVL_IO.I_PUMP_TH_ALARM</variable>
                     </contact>
-                    <coil localId="45" negated="false" storage="none">
+                    <coil localId="46" negated="false" storage="none">
                       <position x="0" y="0" />
                       <connectionPointIn>
-                        <connection refLocalId="44" />
+                        <connection refLocalId="45" />
                       </connectionPointIn>
                       <connectionPointOut />
                       <variable>GVL_IO.gAlarms[E_Alarm.E5_PTC_PROTECTION_PUMP].xIn</variable>
                     </coil>
-                    <comment localId="46" height="0" width="0">
+                    <comment localId="47" height="0" width="0">
                       <position x="0" y="0" />
                       <content>
                         <xhtml xmlns="http://www.w3.org/1999/xhtml" />
                       </content>
                     </comment>
-                    <vendorElement localId="47">
+                    <vendorElement localId="48">
                       <position x="0" y="0" />
                       <alternativeText>
                         <xhtml xmlns="http://www.w3.org/1999/xhtml" />
@@ -5718,7 +5729,7 @@
                         </data>
                       </addData>
                     </vendorElement>
-                    <contact localId="48" negated="false" storage="none" edge="none">
+                    <contact localId="49" negated="false" storage="none" edge="none">
                       <position x="0" y="0" />
                       <connectionPointIn>
                         <connection refLocalId="0" />
@@ -5726,18 +5737,18 @@
                       <connectionPointOut />
                       <variable>fbHPU.qFault</variable>
                     </contact>
-                    <coil localId="49" negated="false" storage="none">
+                    <coil localId="50" negated="false" storage="none">
                       <position x="0" y="0" />
                       <connectionPointIn>
-                        <connection refLocalId="48" />
+                        <connection refLocalId="49" />
                       </connectionPointIn>
                       <connectionPointOut />
                       <variable>GVL_IO.gAlarms[E_Alarm.E3_PUMP_NOT_STBY].xIn</variable>
                     </coil>
-                    <coil localId="50" negated="false" storage="none">
+                    <coil localId="51" negated="false" storage="none">
                       <position x="0" y="0" />
                       <connectionPointIn>
-                        <connection refLocalId="48" />
+                        <connection refLocalId="49" />
                       </connectionPointIn>
                       <connectionPointOut />
                       <variable>GVL_IO.gAlarms[E_Alarm.E16_ALARM_PUMP].xIn</variable>
@@ -5984,7 +5995,7 @@
                         <connection refLocalId="0" />
                       </connectionPointIn>
                       <connectionPointOut />
-                      <variable>xResetCmd</variable>
+                      <variable>GVL_IO.I_RESET_ALARM</variable>
                     </contact>
                     <block localId="16" typeName="R_TRIG" instanceName="fbResetPulse">
                       <position x="0" y="0" />
@@ -6080,39 +6091,6 @@
                       </connectionPointIn>
                       <connectionPointOut />
                       <variable>GVL_IO.xGlobalReset</variable>
-                    </coil>
-                    <comment localId="27" height="0" width="0">
-                      <position x="0" y="0" />
-                      <content>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml" />
-                      </content>
-                    </comment>
-                    <vendorElement localId="28">
-                      <position x="0" y="0" />
-                      <alternativeText>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml" />
-                      </alternativeText>
-                      <addData>
-                        <data name="http://www.3s-software.com/plcopenxml/fbdelementtype" handleUnknown="implementation">
-                          <ElementType xmlns="">networktitle</ElementType>
-                        </data>
-                      </addData>
-                    </vendorElement>
-                    <contact localId="29" negated="false" storage="none" edge="none">
-                      <position x="0" y="0" />
-                      <connectionPointIn>
-                        <connection refLocalId="0" />
-                      </connectionPointIn>
-                      <connectionPointOut />
-                      <variable>xECSOverride</variable>
-                    </contact>
-                    <coil localId="30" negated="false" storage="none">
-                      <position x="0" y="0" />
-                      <connectionPointIn>
-                        <connection refLocalId="29" />
-                      </connectionPointIn>
-                      <connectionPointOut />
-                      <variable>GVL_IO.O_OVERRULE_ECS</variable>
                     </coil>
                     <rightPowerRail localId="2147483646">
                       <position x="0" y="0" />
@@ -6267,7 +6245,7 @@
                       <connectionPointOut />
                       <variable>i_xLCP01_ES</variable>
                     </contact>
-                    <contact localId="5" negated="true" storage="none" edge="none">
+                    <contact localId="5" negated="false" storage="none" edge="none">
                       <position x="0" y="0" />
                       <connectionPointIn>
                         <connection refLocalId="4" />
@@ -6275,7 +6253,7 @@
                       <connectionPointOut />
                       <variable>i_xLP01_ES</variable>
                     </contact>
-                    <contact localId="6" negated="true" storage="none" edge="none">
+                    <contact localId="6" negated="false" storage="none" edge="none">
                       <position x="0" y="0" />
                       <connectionPointIn>
                         <connection refLocalId="5" />
@@ -6283,7 +6261,7 @@
                       <connectionPointOut />
                       <variable>i_xLP02_ES</variable>
                     </contact>
-                    <contact localId="7" negated="true" storage="none" edge="none">
+                    <contact localId="7" negated="false" storage="none" edge="none">
                       <position x="0" y="0" />
                       <connectionPointIn>
                         <connection refLocalId="6" />
@@ -6291,7 +6269,7 @@
                       <connectionPointOut />
                       <variable>i_xLP03_ES</variable>
                     </contact>
-                    <contact localId="8" negated="true" storage="none" edge="none">
+                    <contact localId="8" negated="false" storage="none" edge="none">
                       <position x="0" y="0" />
                       <connectionPointIn>
                         <connection refLocalId="7" />
@@ -6299,7 +6277,7 @@
                       <connectionPointOut />
                       <variable>i_xLP04_ES</variable>
                     </contact>
-                    <contact localId="9" negated="true" storage="none" edge="none">
+                    <contact localId="9" negated="false" storage="none" edge="none">
                       <position x="0" y="0" />
                       <connectionPointIn>
                         <connection refLocalId="8" />
@@ -7389,6 +7367,16 @@
                         <derived name="FB_PulseAnnunciator" />
                       </type>
                     </variable>
+                    <variable name="xEcsWhoop">
+                      <type>
+                        <BOOL />
+                      </type>
+                    </variable>
+                    <variable name="xEcsLiftOff">
+                      <type>
+                        <BOOL />
+                      </type>
+                    </variable>
                   </localVars>
                 </interface>
                 <body>
@@ -7607,6 +7595,16 @@
                             <expression>GVL_IO.O_OVERRULE_ECS</expression>
                           </connectionPointOut>
                         </variable>
+                        <variable formalParameter="qWhoop">
+                          <connectionPointOut>
+                            <expression>xEcsWhoop</expression>
+                          </connectionPointOut>
+                        </variable>
+                        <variable formalParameter="qLiftOff">
+                          <connectionPointOut>
+                            <expression>xEcsLiftOff</expression>
+                          </connectionPointOut>
+                        </variable>
                       </outputVariables>
                       <addData>
                         <data name="http://www.3s-software.com/plcopenxml/fbdcalltype" handleUnknown="implementation">
@@ -7639,81 +7637,7 @@
                         </data>
                       </addData>
                     </vendorElement>
-                    <contact localId="23" negated="false" storage="none" edge="none">
-                      <position x="0" y="0" />
-                      <connectionPointIn>
-                        <connection refLocalId="0" />
-                      </connectionPointIn>
-                      <connectionPointOut />
-                      <variable>GVL_IO.xGlobalReset</variable>
-                    </contact>
-                    <contact localId="24" negated="false" storage="none" edge="none">
-                      <position x="0" y="0" />
-                      <connectionPointIn>
-                        <connection refLocalId="23" />
-                      </connectionPointIn>
-                      <connectionPointOut />
-                      <variable>GVL_IO.I_EMERGENCYSTOP_OK</variable>
-                    </contact>
-                    <coil localId="25" negated="false" storage="none">
-                      <position x="0" y="0" />
-                      <connectionPointIn>
-                        <connection refLocalId="24" />
-                      </connectionPointIn>
-                      <connectionPointOut />
-                      <variable>GVL_IO.O_RESET_EMERGENCY_STOP</variable>
-                    </coil>
-                    <comment localId="26" height="0" width="0">
-                      <position x="0" y="0" />
-                      <content>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml" />
-                      </content>
-                    </comment>
-                    <vendorElement localId="27">
-                      <position x="0" y="0" />
-                      <alternativeText>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml" />
-                      </alternativeText>
-                      <addData>
-                        <data name="http://www.3s-software.com/plcopenxml/fbdelementtype" handleUnknown="implementation">
-                          <ElementType xmlns="">networktitle</ElementType>
-                        </data>
-                      </addData>
-                    </vendorElement>
-                    <contact localId="28" negated="false" storage="none" edge="none">
-                      <position x="0" y="0" />
-                      <connectionPointIn>
-                        <connection refLocalId="0" />
-                      </connectionPointIn>
-                      <connectionPointOut />
-                      <variable>GVL_IO.I_LCP01_EMERGENCYSTOP</variable>
-                    </contact>
-                    <coil localId="29" negated="false" storage="none">
-                      <position x="0" y="0" />
-                      <connectionPointIn>
-                        <connection refLocalId="28" />
-                      </connectionPointIn>
-                      <connectionPointOut />
-                      <variable>GVL_IO.gAlarms[E_Alarm.E2_ESTOP_LCP01].xIn</variable>
-                    </coil>
-                    <comment localId="30" height="0" width="0">
-                      <position x="0" y="0" />
-                      <content>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml" />
-                      </content>
-                    </comment>
-                    <vendorElement localId="31">
-                      <position x="0" y="0" />
-                      <alternativeText>
-                        <xhtml xmlns="http://www.w3.org/1999/xhtml" />
-                      </alternativeText>
-                      <addData>
-                        <data name="http://www.3s-software.com/plcopenxml/fbdelementtype" handleUnknown="implementation">
-                          <ElementType xmlns="">networktitle</ElementType>
-                        </data>
-                      </addData>
-                    </vendorElement>
-                    <contact localId="32" negated="true" storage="none" edge="none">
+                    <contact localId="23" negated="true" storage="none" edge="none">
                       <position x="0" y="0" />
                       <connectionPointIn>
                         <connection refLocalId="0" />
@@ -7721,18 +7645,18 @@
                       <connectionPointOut />
                       <variable>GVL_IO.I_AUTOMATIC_MODE</variable>
                     </contact>
-                    <contact localId="33" negated="false" storage="none" edge="none">
+                    <contact localId="24" negated="false" storage="none" edge="none">
                       <position x="0" y="0" />
                       <connectionPointIn>
-                        <connection refLocalId="32" />
+                        <connection refLocalId="23" />
                       </connectionPointIn>
                       <connectionPointOut />
                       <variable>fbMode.qAutoActive</variable>
                     </contact>
-                    <coil localId="34" negated="false" storage="none">
+                    <coil localId="25" negated="false" storage="none">
                       <position x="0" y="0" />
                       <connectionPointIn>
-                        <connection refLocalId="33" />
+                        <connection refLocalId="24" />
                       </connectionPointIn>
                       <connectionPointOut />
                       <variable>GVL_IO.gAlarms[E_Alarm.E12_OUT_OF_RANGE].xIn</variable>
@@ -11137,6 +11061,727 @@
                 </addData>
               </pou>
             </data>
+            <data name="http://www.3s-software.com/plcopenxml/pou" handleUnknown="implementation">
+              <pou name="FB_MotionAxis" pouType="functionBlock">
+                <interface>
+                  <inputVars>
+                    <variable name="iLever">
+                      <type>
+                        <INT />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Raw proportional lever</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="xEnable">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Pump AND chain AND mode-ok</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="xPosClear">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Positive end-limit CLEAR (NC healthy = TRUE)</xhtml>
+                      </documentation>
+                    </variable>
+                    <variable name="xNegClear">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> Negative end-limit CLEAR</xhtml>
+                      </documentation>
+                    </variable>
+                  </inputVars>
+                  <outputVars>
+                    <variable name="iCmd">
+                      <type>
+                        <INT />
+                      </type>
+                      <documentation>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml"> -&gt; AO</xhtml>
+                      </documentation>
+                    </variable>
+                  </outputVars>
+                  <localVars>
+                    <variable name="xRun">
+                      <type>
+                        <BOOL />
+                      </type>
+                    </variable>
+                    <variable name="xAlwaysOff">
+                      <type>
+                        <BOOL />
+                      </type>
+                    </variable>
+                  </localVars>
+                </interface>
+                <body>
+                  <LD>
+                    <leftPowerRail localId="0">
+                      <position x="0" y="0" />
+                      <connectionPointOut formalParameter="none" />
+                    </leftPowerRail>
+                    <comment localId="1" height="0" width="0">
+                      <position x="0" y="0" />
+                      <content>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml" />
+                      </content>
+                    </comment>
+                    <vendorElement localId="2">
+                      <position x="0" y="0" />
+                      <alternativeText>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml" />
+                      </alternativeText>
+                      <addData>
+                        <data name="http://www.3s-software.com/plcopenxml/fbdelementtype" handleUnknown="implementation">
+                          <ElementType xmlns="">networktitle</ElementType>
+                        </data>
+                      </addData>
+                    </vendorElement>
+                    <contact localId="3" negated="false" storage="none" edge="none">
+                      <position x="0" y="0" />
+                      <connectionPointIn>
+                        <connection refLocalId="0" />
+                      </connectionPointIn>
+                      <connectionPointOut />
+                      <variable>xEnable</variable>
+                    </contact>
+                    <contact localId="4" negated="false" storage="none" edge="none">
+                      <position x="0" y="0" />
+                      <connectionPointIn>
+                        <connection refLocalId="3" />
+                      </connectionPointIn>
+                      <connectionPointOut />
+                      <variable>xPosClear</variable>
+                    </contact>
+                    <contact localId="5" negated="false" storage="none" edge="none">
+                      <position x="0" y="0" />
+                      <connectionPointIn>
+                        <connection refLocalId="4" />
+                      </connectionPointIn>
+                      <connectionPointOut />
+                      <variable>xNegClear</variable>
+                    </contact>
+                    <coil localId="6" negated="false" storage="none">
+                      <position x="0" y="0" />
+                      <connectionPointIn>
+                        <connection refLocalId="5" />
+                      </connectionPointIn>
+                      <connectionPointOut />
+                      <variable>xRun</variable>
+                    </coil>
+                    <comment localId="7" height="0" width="0">
+                      <position x="0" y="0" />
+                      <content>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml" />
+                      </content>
+                    </comment>
+                    <vendorElement localId="8">
+                      <position x="0" y="0" />
+                      <alternativeText>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml" />
+                      </alternativeText>
+                      <addData>
+                        <data name="http://www.3s-software.com/plcopenxml/fbdelementtype" handleUnknown="implementation">
+                          <ElementType xmlns="">networktitle</ElementType>
+                        </data>
+                      </addData>
+                    </vendorElement>
+                    <contact localId="10" negated="false" storage="none" edge="none">
+                      <position x="0" y="0" />
+                      <connectionPointIn>
+                        <connection refLocalId="0" />
+                      </connectionPointIn>
+                      <connectionPointOut />
+                      <variable>xRun</variable>
+                    </contact>
+                    <inVariable localId="11">
+                      <position x="0" y="0" />
+                      <connectionPointOut />
+                      <expression>iLever</expression>
+                    </inVariable>
+                    <block localId="9" typeName="MOVE">
+                      <position x="0" y="0" />
+                      <inputVariables>
+                        <variable formalParameter="EN">
+                          <connectionPointIn>
+                            <connection refLocalId="10" />
+                          </connectionPointIn>
+                        </variable>
+                        <variable formalParameter="In2">
+                          <connectionPointIn>
+                            <connection refLocalId="11" />
+                          </connectionPointIn>
+                        </variable>
+                      </inputVariables>
+                      <inOutVariables />
+                      <outputVariables>
+                        <variable formalParameter="ENO">
+                          <connectionPointOut />
+                        </variable>
+                        <variable formalParameter="Out2">
+                          <connectionPointOut>
+                            <expression>iCmd</expression>
+                          </connectionPointOut>
+                        </variable>
+                      </outputVariables>
+                      <addData>
+                        <data name="http://www.3s-software.com/plcopenxml/fbdcalltype" handleUnknown="implementation">
+                          <CallType xmlns="">operator</CallType>
+                        </data>
+                      </addData>
+                    </block>
+                    <comment localId="12" height="0" width="0">
+                      <position x="0" y="0" />
+                      <content>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml" />
+                      </content>
+                    </comment>
+                    <vendorElement localId="13">
+                      <position x="0" y="0" />
+                      <alternativeText>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml" />
+                      </alternativeText>
+                      <addData>
+                        <data name="http://www.3s-software.com/plcopenxml/fbdelementtype" handleUnknown="implementation">
+                          <ElementType xmlns="">networktitle</ElementType>
+                        </data>
+                      </addData>
+                    </vendorElement>
+                    <contact localId="15" negated="true" storage="none" edge="none">
+                      <position x="0" y="0" />
+                      <connectionPointIn>
+                        <connection refLocalId="0" />
+                      </connectionPointIn>
+                      <connectionPointOut />
+                      <variable>xRun</variable>
+                    </contact>
+                    <inVariable localId="16">
+                      <position x="0" y="0" />
+                      <connectionPointOut />
+                      <expression>0</expression>
+                    </inVariable>
+                    <block localId="14" typeName="MOVE">
+                      <position x="0" y="0" />
+                      <inputVariables>
+                        <variable formalParameter="EN">
+                          <connectionPointIn>
+                            <connection refLocalId="15" />
+                          </connectionPointIn>
+                        </variable>
+                        <variable formalParameter="In2">
+                          <connectionPointIn>
+                            <connection refLocalId="16" />
+                          </connectionPointIn>
+                        </variable>
+                      </inputVariables>
+                      <inOutVariables />
+                      <outputVariables>
+                        <variable formalParameter="ENO">
+                          <connectionPointOut />
+                        </variable>
+                        <variable formalParameter="Out2">
+                          <connectionPointOut>
+                            <expression>iCmd</expression>
+                          </connectionPointOut>
+                        </variable>
+                      </outputVariables>
+                      <addData>
+                        <data name="http://www.3s-software.com/plcopenxml/fbdcalltype" handleUnknown="implementation">
+                          <CallType xmlns="">operator</CallType>
+                        </data>
+                      </addData>
+                    </block>
+                    <rightPowerRail localId="2147483646">
+                      <position x="0" y="0" />
+                      <connectionPointIn />
+                    </rightPowerRail>
+                  </LD>
+                </body>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                    <ObjectId>9a5dea0d-b9d0-48c3-a407-24467919314a</ObjectId>
+                  </data>
+                </addData>
+              </pou>
+            </data>
+            <data name="http://www.3s-software.com/plcopenxml/pou" handleUnknown="implementation">
+              <pou name="PRG_S5_Motion" pouType="program">
+                <interface>
+                  <localVars>
+                    <variable name="fbLuff">
+                      <type>
+                        <derived name="FB_MotionAxis" />
+                      </type>
+                    </variable>
+                    <variable name="fbTele">
+                      <type>
+                        <derived name="FB_MotionAxis" />
+                      </type>
+                    </variable>
+                    <variable name="fbSlew">
+                      <type>
+                        <derived name="FB_MotionAxis" />
+                      </type>
+                    </variable>
+                    <variable name="fbWinch">
+                      <type>
+                        <derived name="FB_MotionAxis" />
+                      </type>
+                    </variable>
+                    <variable name="xMotionEnable">
+                      <type>
+                        <BOOL />
+                      </type>
+                    </variable>
+                    <variable name="xTrue">
+                      <type>
+                        <BOOL />
+                      </type>
+                      <initialValue>
+                        <simpleValue value="TRUE" />
+                      </initialValue>
+                    </variable>
+                  </localVars>
+                </interface>
+                <body>
+                  <LD>
+                    <leftPowerRail localId="0">
+                      <position x="0" y="0" />
+                      <connectionPointOut formalParameter="none" />
+                    </leftPowerRail>
+                    <comment localId="1" height="0" width="0">
+                      <position x="0" y="0" />
+                      <content>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml" />
+                      </content>
+                    </comment>
+                    <vendorElement localId="2">
+                      <position x="0" y="0" />
+                      <alternativeText>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml" />
+                      </alternativeText>
+                      <addData>
+                        <data name="http://www.3s-software.com/plcopenxml/fbdelementtype" handleUnknown="implementation">
+                          <ElementType xmlns="">networktitle</ElementType>
+                        </data>
+                      </addData>
+                    </vendorElement>
+                    <contact localId="3" negated="false" storage="none" edge="none">
+                      <position x="0" y="0" />
+                      <connectionPointIn>
+                        <connection refLocalId="0" />
+                      </connectionPointIn>
+                      <connectionPointOut />
+                      <variable>GVL_IO.O_PUMP_ON</variable>
+                    </contact>
+                    <contact localId="4" negated="false" storage="none" edge="none">
+                      <position x="0" y="0" />
+                      <connectionPointIn>
+                        <connection refLocalId="3" />
+                      </connectionPointIn>
+                      <connectionPointOut />
+                      <variable>GVL_IO.I_EMERGENCYSTOP_OK</variable>
+                    </contact>
+                    <coil localId="5" negated="false" storage="none">
+                      <position x="0" y="0" />
+                      <connectionPointIn>
+                        <connection refLocalId="4" />
+                      </connectionPointIn>
+                      <connectionPointOut />
+                      <variable>xMotionEnable</variable>
+                    </coil>
+                    <comment localId="6" height="0" width="0">
+                      <position x="0" y="0" />
+                      <content>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml" />
+                      </content>
+                    </comment>
+                    <vendorElement localId="7">
+                      <position x="0" y="0" />
+                      <alternativeText>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml" />
+                      </alternativeText>
+                      <addData>
+                        <data name="http://www.3s-software.com/plcopenxml/fbdelementtype" handleUnknown="implementation">
+                          <ElementType xmlns="">networktitle</ElementType>
+                        </data>
+                      </addData>
+                    </vendorElement>
+                    <inVariable localId="9">
+                      <position x="0" y="0" />
+                      <connectionPointOut />
+                      <expression>GVL_IO.AI_LUFFING_LEVER</expression>
+                    </inVariable>
+                    <contact localId="10" negated="false" storage="none" edge="none">
+                      <position x="0" y="0" />
+                      <connectionPointIn>
+                        <connection refLocalId="0" />
+                      </connectionPointIn>
+                      <connectionPointOut />
+                      <variable>xMotionEnable</variable>
+                    </contact>
+                    <contact localId="11" negated="false" storage="none" edge="none">
+                      <position x="0" y="0" />
+                      <connectionPointIn>
+                        <connection refLocalId="0" />
+                      </connectionPointIn>
+                      <connectionPointOut />
+                      <variable>GVL_IO.I_LUFFING_UP</variable>
+                    </contact>
+                    <contact localId="12" negated="false" storage="none" edge="none">
+                      <position x="0" y="0" />
+                      <connectionPointIn>
+                        <connection refLocalId="0" />
+                      </connectionPointIn>
+                      <connectionPointOut />
+                      <variable>GVL_IO.I_LUFFING_DOWN</variable>
+                    </contact>
+                    <block localId="8" typeName="FB_MotionAxis" instanceName="fbLuff">
+                      <position x="0" y="0" />
+                      <inputVariables>
+                        <variable formalParameter="iLever">
+                          <connectionPointIn>
+                            <connection refLocalId="9" />
+                          </connectionPointIn>
+                        </variable>
+                        <variable formalParameter="xEnable">
+                          <connectionPointIn>
+                            <connection refLocalId="10" />
+                          </connectionPointIn>
+                        </variable>
+                        <variable formalParameter="xPosClear">
+                          <connectionPointIn>
+                            <connection refLocalId="11" />
+                          </connectionPointIn>
+                        </variable>
+                        <variable formalParameter="xNegClear">
+                          <connectionPointIn>
+                            <connection refLocalId="12" />
+                          </connectionPointIn>
+                        </variable>
+                      </inputVariables>
+                      <inOutVariables />
+                      <outputVariables>
+                        <variable formalParameter="iCmd">
+                          <connectionPointOut />
+                        </variable>
+                      </outputVariables>
+                      <addData>
+                        <data name="http://www.3s-software.com/plcopenxml/fbdcalltype" handleUnknown="implementation">
+                          <CallType xmlns="">functionblock</CallType>
+                        </data>
+                      </addData>
+                    </block>
+                    <outVariable localId="13">
+                      <position x="0" y="0" />
+                      <connectionPointIn>
+                        <connection refLocalId="8" formalParameter="iCmd" />
+                      </connectionPointIn>
+                      <expression>GVL_IO.AO_GW_LUFFING</expression>
+                    </outVariable>
+                    <comment localId="14" height="0" width="0">
+                      <position x="0" y="0" />
+                      <content>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml" />
+                      </content>
+                    </comment>
+                    <vendorElement localId="15">
+                      <position x="0" y="0" />
+                      <alternativeText>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml" />
+                      </alternativeText>
+                      <addData>
+                        <data name="http://www.3s-software.com/plcopenxml/fbdelementtype" handleUnknown="implementation">
+                          <ElementType xmlns="">networktitle</ElementType>
+                        </data>
+                      </addData>
+                    </vendorElement>
+                    <inVariable localId="17">
+                      <position x="0" y="0" />
+                      <connectionPointOut />
+                      <expression>GVL_IO.AI_TELESCOPING_LEVER</expression>
+                    </inVariable>
+                    <contact localId="18" negated="false" storage="none" edge="none">
+                      <position x="0" y="0" />
+                      <connectionPointIn>
+                        <connection refLocalId="0" />
+                      </connectionPointIn>
+                      <connectionPointOut />
+                      <variable>xMotionEnable</variable>
+                    </contact>
+                    <contact localId="19" negated="false" storage="none" edge="none">
+                      <position x="0" y="0" />
+                      <connectionPointIn>
+                        <connection refLocalId="0" />
+                      </connectionPointIn>
+                      <connectionPointOut />
+                      <variable>xTrue</variable>
+                    </contact>
+                    <contact localId="20" negated="false" storage="none" edge="none">
+                      <position x="0" y="0" />
+                      <connectionPointIn>
+                        <connection refLocalId="0" />
+                      </connectionPointIn>
+                      <connectionPointOut />
+                      <variable>xTrue</variable>
+                    </contact>
+                    <block localId="16" typeName="FB_MotionAxis" instanceName="fbTele">
+                      <position x="0" y="0" />
+                      <inputVariables>
+                        <variable formalParameter="iLever">
+                          <connectionPointIn>
+                            <connection refLocalId="17" />
+                          </connectionPointIn>
+                        </variable>
+                        <variable formalParameter="xEnable">
+                          <connectionPointIn>
+                            <connection refLocalId="18" />
+                          </connectionPointIn>
+                        </variable>
+                        <variable formalParameter="xPosClear">
+                          <connectionPointIn>
+                            <connection refLocalId="19" />
+                          </connectionPointIn>
+                        </variable>
+                        <variable formalParameter="xNegClear">
+                          <connectionPointIn>
+                            <connection refLocalId="20" />
+                          </connectionPointIn>
+                        </variable>
+                      </inputVariables>
+                      <inOutVariables />
+                      <outputVariables>
+                        <variable formalParameter="iCmd">
+                          <connectionPointOut />
+                        </variable>
+                      </outputVariables>
+                      <addData>
+                        <data name="http://www.3s-software.com/plcopenxml/fbdcalltype" handleUnknown="implementation">
+                          <CallType xmlns="">functionblock</CallType>
+                        </data>
+                      </addData>
+                    </block>
+                    <outVariable localId="21">
+                      <position x="0" y="0" />
+                      <connectionPointIn>
+                        <connection refLocalId="16" formalParameter="iCmd" />
+                      </connectionPointIn>
+                      <expression>GVL_IO.AO_GW_TELESCOPING</expression>
+                    </outVariable>
+                    <comment localId="22" height="0" width="0">
+                      <position x="0" y="0" />
+                      <content>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml" />
+                      </content>
+                    </comment>
+                    <vendorElement localId="23">
+                      <position x="0" y="0" />
+                      <alternativeText>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml" />
+                      </alternativeText>
+                      <addData>
+                        <data name="http://www.3s-software.com/plcopenxml/fbdelementtype" handleUnknown="implementation">
+                          <ElementType xmlns="">networktitle</ElementType>
+                        </data>
+                      </addData>
+                    </vendorElement>
+                    <inVariable localId="25">
+                      <position x="0" y="0" />
+                      <connectionPointOut />
+                      <expression>GVL_IO.AI_SLEWING_LEVER</expression>
+                    </inVariable>
+                    <contact localId="26" negated="false" storage="none" edge="none">
+                      <position x="0" y="0" />
+                      <connectionPointIn>
+                        <connection refLocalId="0" />
+                      </connectionPointIn>
+                      <connectionPointOut />
+                      <variable>xMotionEnable</variable>
+                    </contact>
+                    <contact localId="27" negated="true" storage="none" edge="none">
+                      <position x="0" y="0" />
+                      <connectionPointIn>
+                        <connection refLocalId="26" />
+                      </connectionPointIn>
+                      <connectionPointOut />
+                      <variable>GVL_IO.gxEcsActive</variable>
+                    </contact>
+                    <contact localId="28" negated="false" storage="none" edge="none">
+                      <position x="0" y="0" />
+                      <connectionPointIn>
+                        <connection refLocalId="0" />
+                      </connectionPointIn>
+                      <connectionPointOut />
+                      <variable>xTrue</variable>
+                    </contact>
+                    <contact localId="29" negated="false" storage="none" edge="none">
+                      <position x="0" y="0" />
+                      <connectionPointIn>
+                        <connection refLocalId="0" />
+                      </connectionPointIn>
+                      <connectionPointOut />
+                      <variable>xTrue</variable>
+                    </contact>
+                    <block localId="24" typeName="FB_MotionAxis" instanceName="fbSlew">
+                      <position x="0" y="0" />
+                      <inputVariables>
+                        <variable formalParameter="iLever">
+                          <connectionPointIn>
+                            <connection refLocalId="25" />
+                          </connectionPointIn>
+                        </variable>
+                        <variable formalParameter="xEnable">
+                          <connectionPointIn>
+                            <connection refLocalId="27" />
+                          </connectionPointIn>
+                        </variable>
+                        <variable formalParameter="xPosClear">
+                          <connectionPointIn>
+                            <connection refLocalId="28" />
+                          </connectionPointIn>
+                        </variable>
+                        <variable formalParameter="xNegClear">
+                          <connectionPointIn>
+                            <connection refLocalId="29" />
+                          </connectionPointIn>
+                        </variable>
+                      </inputVariables>
+                      <inOutVariables />
+                      <outputVariables>
+                        <variable formalParameter="iCmd">
+                          <connectionPointOut />
+                        </variable>
+                      </outputVariables>
+                      <addData>
+                        <data name="http://www.3s-software.com/plcopenxml/fbdcalltype" handleUnknown="implementation">
+                          <CallType xmlns="">functionblock</CallType>
+                        </data>
+                      </addData>
+                    </block>
+                    <outVariable localId="30">
+                      <position x="0" y="0" />
+                      <connectionPointIn>
+                        <connection refLocalId="24" formalParameter="iCmd" />
+                      </connectionPointIn>
+                      <expression>GVL_IO.AO_GW_SLEWING</expression>
+                    </outVariable>
+                    <comment localId="31" height="0" width="0">
+                      <position x="0" y="0" />
+                      <content>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml" />
+                      </content>
+                    </comment>
+                    <vendorElement localId="32">
+                      <position x="0" y="0" />
+                      <alternativeText>
+                        <xhtml xmlns="http://www.w3.org/1999/xhtml" />
+                      </alternativeText>
+                      <addData>
+                        <data name="http://www.3s-software.com/plcopenxml/fbdelementtype" handleUnknown="implementation">
+                          <ElementType xmlns="">networktitle</ElementType>
+                        </data>
+                      </addData>
+                    </vendorElement>
+                    <inVariable localId="34">
+                      <position x="0" y="0" />
+                      <connectionPointOut />
+                      <expression>GVL_IO.AI_SLEWING_LEVER</expression>
+                    </inVariable>
+                    <contact localId="35" negated="false" storage="none" edge="none">
+                      <position x="0" y="0" />
+                      <connectionPointIn>
+                        <connection refLocalId="0" />
+                      </connectionPointIn>
+                      <connectionPointOut />
+                      <variable>xMotionEnable</variable>
+                    </contact>
+                    <contact localId="36" negated="true" storage="none" edge="none">
+                      <position x="0" y="0" />
+                      <connectionPointIn>
+                        <connection refLocalId="35" />
+                      </connectionPointIn>
+                      <connectionPointOut />
+                      <variable>GVL_IO.I_FREEZE_ELEV</variable>
+                    </contact>
+                    <contact localId="37" negated="false" storage="none" edge="none">
+                      <position x="0" y="0" />
+                      <connectionPointIn>
+                        <connection refLocalId="0" />
+                      </connectionPointIn>
+                      <connectionPointOut />
+                      <variable>xTrue</variable>
+                    </contact>
+                    <contact localId="38" negated="false" storage="none" edge="none">
+                      <position x="0" y="0" />
+                      <connectionPointIn>
+                        <connection refLocalId="0" />
+                      </connectionPointIn>
+                      <connectionPointOut />
+                      <variable>xTrue</variable>
+                    </contact>
+                    <block localId="33" typeName="FB_MotionAxis" instanceName="fbWinch">
+                      <position x="0" y="0" />
+                      <inputVariables>
+                        <variable formalParameter="iLever">
+                          <connectionPointIn>
+                            <connection refLocalId="34" />
+                          </connectionPointIn>
+                        </variable>
+                        <variable formalParameter="xEnable">
+                          <connectionPointIn>
+                            <connection refLocalId="36" />
+                          </connectionPointIn>
+                        </variable>
+                        <variable formalParameter="xPosClear">
+                          <connectionPointIn>
+                            <connection refLocalId="37" />
+                          </connectionPointIn>
+                        </variable>
+                        <variable formalParameter="xNegClear">
+                          <connectionPointIn>
+                            <connection refLocalId="38" />
+                          </connectionPointIn>
+                        </variable>
+                      </inputVariables>
+                      <inOutVariables />
+                      <outputVariables>
+                        <variable formalParameter="iCmd">
+                          <connectionPointOut />
+                        </variable>
+                      </outputVariables>
+                      <addData>
+                        <data name="http://www.3s-software.com/plcopenxml/fbdcalltype" handleUnknown="implementation">
+                          <CallType xmlns="">functionblock</CallType>
+                        </data>
+                      </addData>
+                    </block>
+                    <outVariable localId="39">
+                      <position x="0" y="0" />
+                      <connectionPointIn>
+                        <connection refLocalId="33" formalParameter="iCmd" />
+                      </connectionPointIn>
+                      <expression>GVL_IO.AO_WINCH</expression>
+                    </outVariable>
+                    <rightPowerRail localId="2147483646">
+                      <position x="0" y="0" />
+                      <connectionPointIn />
+                    </rightPowerRail>
+                  </LD>
+                </body>
+                <addData>
+                  <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+                    <ObjectId>ac4509dc-6bf0-4480-bb60-5fea99cb5305</ObjectId>
+                  </data>
+                </addData>
+              </pou>
+            </data>
             <data name="http://www.3s-software.com/plcopenxml/libraries" handleUnknown="implementation">
               <Libraries>
                 <Library Name="#IoStandard" Namespace="IoStandard" HideWhenReferencedAsDependency="false" PublishSymbolsInContainer="false" SystemLibrary="true" LinkAllContent="true" DefaultResolution="IoStandard, 3.5.22.0 (System)" />
@@ -11224,6 +11869,8 @@
             <Object Name="PRG_S8_Annunciator" ObjectId="2307bd83-fae6-4e76-876f-3467b7a62d0b" />
             <Object Name="PRG_S9_Valves" ObjectId="5cc72c4b-6a77-436a-a987-e635592aa34d" />
             <Object Name="PersistentVars" ObjectId="dadeb342-7375-4921-86ed-1ac8614ff2de" />
+            <Object Name="FB_MotionAxis" ObjectId="9a5dea0d-b9d0-48c3-a407-24467919314a" />
+            <Object Name="PRG_S5_Motion" ObjectId="ac4509dc-6bf0-4480-bb60-5fea99cb5305" />
           </Object>
         </Object>
       </ProjectStructure>
